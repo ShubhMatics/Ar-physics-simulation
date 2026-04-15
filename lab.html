@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIR PHYSICS LAB | Platinum Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <video id="input_video" autoplay muted playsinline></video>
+    <canvas id="debug_canvas"></canvas>
+    <div id="cursor"></div>
+
+    <div id="chapter-menu" class="glass-panel" style="top: 20px; left: 20px; width: 280px; max-height: 85vh; overflow-y: auto;">
+        <h2 style="color: #00e5ff; font-size: 15px; margin-top: 0; border-bottom: 1px solid #00e5ff; padding-bottom: 8px;">🧪 PHYSICS LAB PRO</h2>
+        
+        <div class="menu-section">
+            <p style="font-size: 11px; color: #888; margin: 10px 0 5px 0;">CLASSICAL MECHANICS</p>
+            <button class="ch-btn active" data-scene="newton" style="border-color: #00ffcc;">🍏 1. Newton's 3 Laws</button>
+            <button class="ch-btn" data-scene="kinematics">📦 2. Force & Motion</button>
+            <button class="ch-btn" data-scene="incline">📐 3. Inclined Plane</button>
+            <button class="ch-btn" data-scene="pendulum">⏱️ 4. Pendulum</button>
+            <button class="ch-btn" data-scene="springs">〰️ 5. Springs (Hooke's)</button>
+            <button class="ch-btn" data-scene="fluids">💧 6. Fluid Buoyancy</button>
+        </div>
+        
+        <div class="menu-section">
+            <p style="font-size: 11px; color: #888; margin: 10px 0 5px 0;">ADVANCED FIELDS</p>
+            <button class="ch-btn" data-scene="magnetism" style="border-color: #ffcc00;">🧲 7. Electromagnetism</button>
+            <button class="ch-btn" data-scene="thermo" style="border-color: #ff5500;">🔥 8. Thermodynamics</button>
+            <button class="ch-btn" data-scene="optics" style="border-color: #ff00ff;">🔦 9. Ray Optics</button>
+        </div>
+        <a href="index.html" style="display: block; text-align: center; color: #ff007f; font-size: 12px; margin-top: 15px; text-decoration: none;">🚪 Exit Lab</a>
+    </div>
+
+    <div id="telemetry-panel" class="glass-panel" style="bottom: 20px; left: 20px; width: 280px;">
+        <h3 style="color: #00e5ff; margin-top: 0; font-size: 14px;">📊 LIVE SENSORS</h3>
+        <p style="margin: 5px 0; font-size: 13px;"><span id="t-label-1" style="color:#aaa;">Sensor 1:</span> <strong id="t-val-1" style="color:#fff;">--</strong></p>
+        <p style="margin: 5px 0; font-size: 13px;"><span id="t-label-2" style="color:#aaa;">Sensor 2:</span> <strong id="t-val-2" style="color:#ff007f;">--</strong></p>
+        <p style="margin: 5px 0; font-size: 13px;"><span id="t-label-3" style="color:#aaa;">Sensor 3:</span> <strong id="t-val-3" style="color:#ffcc00;">--</strong></p>
+    </div>
+
+    <div id="ai-panel" class="glass-panel" style="top: 20px; right: 20px; width: 340px; border-left: 4px solid #ff007f;">
+        <h3 style="color: #ff007f; margin: 0; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+            <div id="ai-indicator" style="width: 10px; height: 10px; background: #ff007f; border-radius: 50%;"></div> AI PROFESSOR
+        </h3>
+        <p id="ai-instruction" style="font-size: 13px; color: #00e5ff; margin: 15px 0 5px 0; font-weight: bold;">Loading...</p>
+        <p id="ai-chat" style="font-size: 14px; color: #e0e0e0; margin: 0 0 15px 0; line-height: 1.5;">...</p>
+        <div style="background: rgba(0,0,0,0.6); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,0,127,0.3);">
+            <span style="font-size: 10px; color: #aaa;">MATHEMATICAL PRINCIPLE</span>
+            <code id="ai-formula" style="display: block; color: #fff; margin-top: 5px; font-size: 15px;">...</code>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
